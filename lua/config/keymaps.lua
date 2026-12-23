@@ -1,6 +1,9 @@
 local map = vim.keymap.set
 
 map("n", "<Esc>", "<cmd>nohlsearch<cr>")
+-- With wrapped lines, j/k move by screen line; with a count (5j) by real line
+map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, desc = "Down (screen line)" })
+map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, desc = "Up (screen line)" })
 
 -- Move between windows
 map("n", "<C-h>", "<C-w>h")

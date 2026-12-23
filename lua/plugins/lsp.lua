@@ -12,6 +12,7 @@ local tools = {
   "bash-language-server",
   "json-lsp",
   "yaml-language-server",
+  "neocmakelsp", -- CMakeLists.txt
   -- Frontend
   "tailwindcss-language-server",
   "css-lsp",
@@ -24,6 +25,7 @@ local tools = {
   "gofumpt",
   "clang-format",
   "shfmt",
+  "gersemi", -- CMake
 }
 
 return {

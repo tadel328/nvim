@@ -21,6 +21,7 @@ return {
       go = { "goimports", "gofumpt" },
       c = { "clang-format" },
       cpp = { "clang-format" },
+      cmake = { "gersemi" },
       rust = { "rustfmt" }, -- ships with the Rust toolchain from mise
       sh = { "shfmt" },
       javascript = web,
@@ -37,5 +38,18 @@ return {
       markdown = web,
     },
     format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
+    formatters = {
+      -- Projects with their own .clang-format keep it; otherwise LLVM style
+      -- with a 4-space indent (LLVM's default is 2)
+      ["clang-format"] = {
+        prepend_args = function(_, ctx)
+          local own = vim.fs.find({ ".clang-format", "_clang-format" }, { upward = true, path = ctx.dirname })[1]
+          if own then
+            return {}
+          end
+          return { "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never, AccessModifierOffset: -4}" }
+        end,
+      },
+    },
   },
 }

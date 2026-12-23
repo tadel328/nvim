@@ -17,6 +17,9 @@
 Windows (built-in): `<C-w>s` split horizontally | `<C-w>v` split vertically |
 `<C-w>q` close | `<C-w>o` close others | `<C-w>=` equalize sizes.
 
+Long lines wrap (`->` marks the continuation). `j`/`k` move by screen line,
+`5j` by real line. Turn wrapping off for one window with `:set nowrap`.
+
 ## Buffers (bufferline at the top)
 
 | Key           | Action                                          |
@@ -143,8 +146,8 @@ Rename, delete or create files by **editing the text normally**, then `:w` to ap
 
 | Key / action        | What it does                                         |
 | ------------------- | ---------------------------------------------------- |
-| open a `.md` file   | Rendered in the buffer (headings, tables, code...)   |
-| `<leader>mr`        | Toggle rendered / raw markdown                       |
+| `<leader>mv`        | Rendered preview in a split on the right (follows edits + cursor, also in insert mode); again to close |
+| `<leader>mr`        | Render inside the buffer you edit (off by default)   |
 | `<leader>mp`        | Live preview in the browser (also html, svg; syncs scroll) |
 | `<leader>ms`        | Stop the browser preview                             |
 | open pdf/image/video | Opens in the system app (evince, image viewer, VLC) |
@@ -212,6 +215,12 @@ Tip: press `K` or `<leader>cd` **twice** to move the cursor into the popup
 (scroll with `j`/`k`/`Ctrl-d`/`Ctrl-u`, copy with `y`, close with `q`).
 Moving the cursor in the code first closes the popup. `<C-w>w` also jumps into
 an open popup, `<C-w>p` jumps back.
+
+## CMake (CMakeLists.txt)
+
+- LSP (neocmakelsp): completion of commands / variables / targets, `K` shows the
+  official CMake docs, `gd` jumps to a function / macro / variable, errors inline.
+- Format on save with gersemi (also `<leader>cf`).
 
 ## Frontend (React / Next.js / Vite)
 

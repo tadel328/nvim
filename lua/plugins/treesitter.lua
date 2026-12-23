@@ -3,7 +3,7 @@ local parsers = {
   "python",
   "javascript", "typescript", "tsx", "html", "css",
   "go", "gomod", "gosum",
-  "c", "cpp", "rust", "toml",
+  "c", "cpp", "cmake", "rust", "toml",
   "json", "yaml", "markdown", "markdown_inline",
 }
 

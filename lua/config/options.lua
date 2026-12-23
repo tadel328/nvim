@@ -13,7 +13,11 @@ o.expandtab = true
 o.shiftwidth = 2
 o.tabstop = 2
 o.smartindent = true
-o.wrap = false
+-- Long lines wrap onto the next screen line instead of scrolling right
+o.wrap = true
+o.linebreak = true -- break at word boundaries, not in the middle of a word
+o.breakindent = true -- wrapped part keeps the line's indentation
+o.showbreak = "-> " -- marks where a line continues
 
 o.ignorecase = true
 o.smartcase = true
